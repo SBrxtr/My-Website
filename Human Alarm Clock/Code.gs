@@ -20,10 +20,15 @@ function doPost(e) {
       }));
     } else if (req.action === "remove" && DATE.test(req.date)) {
       props.deleteProperty("d:" + req.date);
-    } else if (req.action === "rest" && DATE.test(req.date) && Array.isArray(req.days)) {
+    } else if (DATE.test(req.date) && (req.action === "restRemove" ||
+        (req.action === "restAdd" && Array.isArray(req.days)))) {
+      // Replace only the schedule with the same start date; keep all others
       const history = JSON.parse(props.getProperty("rest") || "[]")
-        .filter(function (item) { return item.startDate < req.date; });
-      history.push({ startDate: req.date, days: req.days.slice(0, 2).map(Number) });
+        .filter(function (item) { return item.startDate !== req.date; });
+      if (req.action === "restAdd") {
+        history.push({ startDate: req.date, days: req.days.slice(0, 2).map(Number) });
+      }
+      history.sort(function (a, b) { return a.startDate.localeCompare(b.startDate); });
       props.setProperty("rest", JSON.stringify(history));
     } else {
       return reply({ error: "Invalid request" });
