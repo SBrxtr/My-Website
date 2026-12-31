@@ -27,7 +27,7 @@ button{border:0;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:
 a.back{display:inline-block;padding:9px 14px;border-radius:10px;background:#eef2f7;color:var(--text);font-size:14px;font-weight:700;text-decoration:none}
 #alarmCalendar{padding:14px;border:1px solid var(--line);border-radius:14px}
 .schedule-list{margin-top:14px;max-height:150px;overflow-y:auto}.schedule-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
-.modal{max-height:100%;overflow-y:auto}
+.modal{max-height:100%;overflow-y:auto}.danger{background:#dc2626;color:#fff}#confirmModal{z-index:110}
 .alarm-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .alarm-month{font-weight:800;font-size:19px}
 .alarm-nav{background:#eef2f7;width:36px;height:36px;padding:0;font-size:22px;line-height:1}
@@ -141,6 +141,16 @@ a.back{display:inline-block;padding:9px 14px;border-radius:10px;background:#eef2
     </div>
   </div>
 </div>
-<script src="human_alarm_clock.js?v=2"></script>
+<div class="modal-backdrop" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+  <div class="modal">
+    <h2 id="confirmTitle">Remove</h2>
+    <p class="modal-date" id="confirmText" style="margin-top:8px"></p>
+    <div class="modal-actions">
+      <button type="button" class="secondary" id="confirmCancel">Cancel</button>
+      <button type="button" class="danger" id="confirmOk">Remove</button>
+    </div>
+  </div>
+</div>
+<script src="human_alarm_clock.js?v=3"></script>
 </body>
 </html>
