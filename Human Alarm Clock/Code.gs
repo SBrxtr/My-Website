@@ -16,7 +16,8 @@ function doPost(e) {
       props.setProperty("d:" + req.date, JSON.stringify({
         serviceLevel: String(x.serviceLevel || "").slice(0, 10),
         note: String(x.note || "").slice(0, 500),
-        paid: x.paid === true
+        paid: x.paid === true,
+        night: x.night === true
       }));
     } else if (req.action === "remove" && DATE.test(req.date)) {
       props.deleteProperty("d:" + req.date);

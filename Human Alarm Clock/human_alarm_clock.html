@@ -83,13 +83,14 @@ a.back{display:inline-block;padding:9px 14px;border-radius:10px;background:#eef2
 </header>
 <section class="summary-grid" aria-label="Unpaid summary">
   <article class="summary-card"><p class="summary-title">Unpaid Days</p><p class="summary-number" id="unpaidDaysCount">0</p><p class="summary-detail" id="unpaidDaysList">No unpaid days.</p></article>
-  <article class="summary-card"><p class="summary-title">Total Amount to Pay</p><p class="summary-number summary-total" id="unpaidTotalAmount">₱0.00</p><p class="summary-detail">Total of all unpaid Tier service levels.</p></article>
+  <article class="summary-card"><p class="summary-title">Total Amount to Pay</p><p class="summary-number summary-total" id="unpaidTotalAmount">₱0.00</p><p class="summary-detail">Total of all unpaid Tier fees, including night surcharges.</p></article>
 </section>
 <div class="work-schedule-control" style="display:flex;justify-content:flex-end;margin:0 0 14px"><button type="button" class="primary" id="openWorkSchedule">Work Schedule</button></div>
 <section class="card">
   <h2>Calendar</h2>
   <div id="alarmCalendar"></div>
 </section>
+<div style="display:flex;justify-content:center"><button type="button" class="primary" id="openAgreement">Agreement</button></div>
 </main>
 <div class="modal-backdrop" id="workScheduleModal" role="dialog" aria-modal="true" aria-labelledby="workScheduleTitle">
   <div class="modal">
@@ -134,6 +135,7 @@ a.back{display:inline-block;padding:9px 14px;border-radius:10px;background:#eef2
       <option value="notes">Add Notes</option>
     </select>
     <textarea id="labelNotes" placeholder="Vacation Leave, Sick Leave, Woke-up Early, etc."></textarea>
+    <label id="nightWrap" style="display:none;margin-top:12px"><input type="checkbox" id="nightCall"> Call between 12:00 AM and 6:00 AM (+₱20.00)</label>
     <p class="service-price" id="servicePrice">Select Service Level</p>
     <div class="modal-actions">
       <button type="button" class="secondary" id="cancelModal">Cancel</button>
@@ -151,6 +153,16 @@ a.back{display:inline-block;padding:9px 14px;border-radius:10px;background:#eef2
     </div>
   </div>
 </div>
-<script src="human_alarm_clock.js?v=3"></script>
+<div class="modal-backdrop" id="agreementModal" role="dialog" aria-modal="true" aria-labelledby="agreementTitle">
+  <div class="modal" style="width:min(760px,100%)">
+    <div class="modal-head">
+      <h2 id="agreementTitle">Wake-Up Service Agreement</h2>
+      <button type="button" class="close-btn" id="closeAgreement" aria-label="Close">×</button>
+    </div>
+    <img src="agreement-1.png" alt="Wake-Up Service Agreement, page 1" loading="lazy" style="display:block;width:100%;height:auto">
+    <img src="agreement-2.png" alt="Wake-Up Service Agreement, page 2" loading="lazy" style="display:block;width:100%;height:auto;margin-top:10px">
+  </div>
+</div>
+<script src="human_alarm_clock.js?v=5"></script>
 </body>
 </html>
